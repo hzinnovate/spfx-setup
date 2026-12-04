@@ -23,15 +23,16 @@ test("online recommended plan matches the current Heft toolchain", () => {
   const plan = buildPlan(version, "hello-world");
   assert.equal(
     plan.packages,
-    "yo@5.1.0, @microsoft/generator-sharepoint@1.24.1, @rushstack/heft"
+    "yo@5.1.0, @microsoft/generator-sharepoint@1.24.1"
   );
   assert.deepEqual(plan.command, [
-    "npm install --global yo@5.1.0 @microsoft/generator-sharepoint@1.24.1 @rushstack/heft",
+    "# Config list: config/serve.json, config/package-solution.json, package.json, .yo-rc.json",
+    "npm install --global yo@5.1.0 @microsoft/generator-sharepoint@1.24.1",
     "mkdir hello-world",
     "cd hello-world",
     "yo @microsoft/sharepoint",
-    "heft trust-dev-cert",
-    "heft start",
+    "npx heft trust-dev-cert",
+    "npx heft start",
   ]);
   assert.ok(plan.configs.includes("config/serve.json"));
 });
@@ -54,7 +55,7 @@ test("on-premises plans stay off the SharePoint Online releases", () => {
   );
   assert.equal(findVersion(catalog, "server", "1.24.1"), null);
   const classic = buildPlan(findVersion(catalog, "server", "1.1.0"), "classic-webpart");
-  assert.equal(classic.command[0], "export NODE_NO_HTTP2=1");
+  assert.ok(classic.command.includes("export NODE_NO_HTTP2=1"));
   assert.equal(classic.serve, "gulp serve");
 });
 

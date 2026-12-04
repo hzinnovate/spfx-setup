@@ -30,7 +30,7 @@
     if (!PROJECT_NAME.test(name)) {
       return null;
     }
-    const lines = (version.env || []).slice();
+    const lines = ["# Config list: " + version.configs.join(", ")].concat(version.env || []);
     lines.push(
       "npm install --global " + version.packages.map(formatPackage).join(" ")
     );
@@ -123,11 +123,8 @@
     addRow("SPFx", version.spfx);
     addRow("Generator", version.generator);
     addRow("Toolchain", version.toolchain);
-    addRow("Node.js", version.node, version.nodeNote || "");
-    addRow("React", version.react);
+    addRow("Node.js", version.node);
     addRow("Packages", version.packages.map(formatPackage).join(", "));
-    addRow("Serve", version.serve);
-    addRow("Config list", version.configs.join(", "));
     noteEl.hidden = !version.note;
     noteEl.textContent = version.note || "";
 

@@ -34,20 +34,21 @@ Target: SharePoint Online
 SPFx: 1.24.1 (recommended)
 Toolchain: Heft
 Node.js: 26.14.0
-Packages: yo@5.1.0, @microsoft/generator-sharepoint@1.24.1, @rushstack/heft
-Serve: heft start
+Packages: yo@5.1.0, @microsoft/generator-sharepoint@1.24.1
 ```
 
 With `--name hello-world`, the command also prints:
 
 ```bash
-npm install --global yo@5.1.0 @microsoft/generator-sharepoint@1.24.1 @rushstack/heft
+npm install --global yo@5.1.0 @microsoft/generator-sharepoint@1.24.1
 mkdir hello-world
 cd hello-world
 yo @microsoft/sharepoint
-heft trust-dev-cert
-heft start
+npx heft trust-dev-cert
+npx heft start
 ```
+
+Heft is not installed globally. `npx` runs the Heft CLI from the project the generator creates.
 
 `yo @microsoft/sharepoint` is still interactive. Answer its prompts for the component type, name, and framework. For SharePoint Server, choose the on-premises target so generator 1.10.0 scaffolds SPFx 1.4.1 or 1.1.0.
 

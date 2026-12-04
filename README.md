@@ -64,7 +64,7 @@ SharePoint Online choices include SPFx 1.24.1 (Heft, Node.js 26) through the old
 
 Node.js patch numbers are the latest LTS of each supported major from nodejs.org. A direct install is replaced by the same version under nvm, and that version stays the nvm default. The SharePoint project gets its own version through `.nvmrc` and `nvm use`.
 
-On Windows, nvm-windows switches Node.js for the whole machine. After setup, the previous version is selected again. Use `nvm use` in this project, and `nvm use <previous>` when you go back to other work. The terminal may need to be run as Administrator so nvm-windows can create its Node.js symlink.
+On Windows, nvm-windows switches Node.js for the whole machine and does not read `.nvmrc` by itself. After setup, the previous version is selected again. In this project run `nvm use` with the version from `.nvmrc`, and `nvm use <previous>` when you go back to other work. The terminal may need to be run as Administrator so nvm-windows can create its Node.js symlink.
 
 ## License
 

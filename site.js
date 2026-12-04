@@ -115,10 +115,10 @@
     document.getElementById('copy').disabled = !ready;
 
     fillFacts(document.getElementById('after'), [
-      ['Open', 'cd ' + (project.name || 'project-name') + ' && nvm use'],
+      ['Open', 'cd ' + (project.name || 'project-name') + ' && nvm use ' + spec.node],
+      ['Certificate', spec.serve.trust],
       ['Serve', spec.serve.start],
       ['Local URL', spec.serve.localhost],
-      ['Certificate', spec.serve.trust],
       ['Package', spec.serve.package]
     ]);
 

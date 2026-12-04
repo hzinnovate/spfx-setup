@@ -13,12 +13,12 @@
     "node": ">=8"
   },
   "license": "SEE LICENSE IN LICENSE",
-  "author": "hzinnovate <hasnainzaidi95@gmail.com>",
+  "author": "Syed Hasnain Zaidi <hasnain.zaidi95@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hzinnovate/spfx-setup.git"
   },
-  "homepage": "https://github.com/hzinnovate/spfx-setup#readme",
+  "homepage": "https://sparkhz.com",
   "bugs": {
     "url": "https://github.com/hzinnovate/spfx-setup/issues"
   },

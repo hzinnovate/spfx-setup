@@ -12,8 +12,6 @@ Open a terminal in the folder where the project should be created. A global inst
 npx --yes spfx-setup
 ```
 
-`npm install spfx-setup` does not add this package to a project. The command above is how it runs.
-
 The tool asks:
 
 1. SharePoint Online or on-premises?

@@ -9,11 +9,8 @@ function allowInstall(env, cwd) {
 
 function main() {
   if (allowInstall(process.env, process.cwd())) return;
-  console.error('spfx-setup is not installed into a project.');
-  console.error('Run it with:');
-  console.error('');
-  console.error('  npx --yes spfx-setup');
-  console.error('');
+  console.error('npm install does not set up SharePoint.');
+  console.error('npx --yes spfx-setup');
   process.exit(1);
 }
 

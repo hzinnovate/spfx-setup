@@ -2,12 +2,14 @@
 
 One command creates a SharePoint Framework project for the SharePoint version you choose. It installs that version's Node.js with nvm, installs Yeoman and the matching Microsoft generator, scaffolds the project in the current folder, adds a **Config** list, and writes `SETUP.txt` with the run commands and URLs.
 
+SharePoint, SharePoint Framework, and SPFx are trademarks of Microsoft. This package is not affiliated with or endorsed by Microsoft.
+
 ## Kaise chalana hai
 
-Jis folder mein project banana hai, terminal wahan khol kar yeh command chalao:
+Jis folder mein project banana hai, terminal wahan khol kar yeh command chalao. Global install ki zaroorat nahi:
 
 ```bash
-node path/to/spfx-setup/bin/spfx-setup.js
+npx spfx-setup
 ```
 
 Is repo ke andar se:
@@ -96,3 +98,7 @@ On Windows, nvm-windows switches Node.js for the whole machine. After setup, the
 ```bash
 npm test
 ```
+
+## License
+
+Running the package from npm, including `npx spfx-setup`, is allowed. Copying this source or using it to build another product is not. See [LICENSE](LICENSE).

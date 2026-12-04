@@ -12,7 +12,8 @@
   "engines": {
     "node": ">=8"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "hzinnovate <hasnainzaidi95@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/hzinnovate/spfx-setup.git"
@@ -27,6 +28,7 @@
     "index.html",
     "site.css",
     "site.js",
-    "catalog.json"
+    "catalog.json",
+    "LICENSE"
   ]
 }

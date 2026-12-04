@@ -24,11 +24,10 @@
       "generator": "@microsoft/generator-sharepoint@1.24.1",
       "packages": [
         { "name": "yo", "version": "5.1.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.24.1" },
-        { "name": "@rushstack/heft" }
+        { "name": "@microsoft/generator-sharepoint", "version": "1.24.1" }
       ],
-      "serve": "heft start",
-      "trust": "heft trust-dev-cert",
+      "serve": "npx heft start",
+      "trust": "npx heft trust-dev-cert",
       "configs": [
         "config/serve.json",
         "config/package-solution.json",
@@ -50,11 +49,10 @@
       "generator": "@microsoft/generator-sharepoint@1.23.2",
       "packages": [
         { "name": "yo", "version": "5.1.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.23.2" },
-        { "name": "@rushstack/heft" }
+        { "name": "@microsoft/generator-sharepoint", "version": "1.23.2" }
       ],
-      "serve": "heft start",
-      "trust": "heft trust-dev-cert",
+      "serve": "npx heft start",
+      "trust": "npx heft trust-dev-cert",
       "configs": [
         "config/serve.json",
         "config/package-solution.json",
@@ -76,11 +74,10 @@
       "generator": "@microsoft/generator-sharepoint@1.22.2",
       "packages": [
         { "name": "yo", "version": "5.1.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.22.2" },
-        { "name": "@rushstack/heft" }
+        { "name": "@microsoft/generator-sharepoint", "version": "1.22.2" }
       ],
-      "serve": "heft start",
-      "trust": "heft trust-dev-cert",
+      "serve": "npx heft start",
+      "trust": "npx heft trust-dev-cert",
       "configs": [
         "config/serve.json",
         "config/package-solution.json",

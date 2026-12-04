@@ -1,71 +1,95 @@
 # spfx-setup
 
-Pick a SharePoint Framework release and see the same plan on the page and from the command line: Node.js version, global packages, serve command, and the config files the generator creates.
+One command creates a SharePoint Framework project for the SharePoint version you choose. It installs that version's Node.js with nvm, installs Yeoman and the matching Microsoft generator, scaffolds the project in the current folder, adds a **Config** list, and writes `SETUP.txt` with the run commands and URLs.
 
-The page and the command do not install Node.js, npm packages, or SharePoint. They print the plan. You run the printed commands on your computer after selecting that Node.js version.
+## Kaise chalana hai
 
-Versions follow the [SharePoint Framework compatibility reference](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/compatibility) and Microsoft's setup guides for the [Heft toolchain](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-development-environment) and the [gulp toolchain](https://learn.microsoft.com/en-us/sharepoint/dev/spfx/set-up-your-development-environment-gulp-toolchain).
-
-## Page
-
-Open `index.html` from a local static server (the page loads `catalog.json`):
+Jis folder mein project banana hai, terminal wahan khol kar yeh command chalao:
 
 ```bash
-python3 -m http.server 8080
+node path/to/spfx-setup/bin/spfx-setup.js
 ```
 
-Then open `http://127.0.0.1:8080`. Choose SharePoint Online or SharePoint Server, pick a release, and enter a project name to build the command.
+Is repo ke andar se:
 
-## Command
+```bash
+npm test
+node bin/spfx-setup.js
+```
+
+Tool yeh poochega:
+
+1. SharePoint Online ya on-premises?
+2. Us target ki available version list
+3. Project name?
+4. First web part name? Enter dabane se naam `HelloWorld` rehta hai
+
+Phir yeh hota hai:
+
+- Agar Node seedha (direct) laga hai, nvm install hota hai, wahi purani Node version nvm se dobara lagti hai, aur default wahi rehti hai. Direct install uske baad hat jati hai, taake doosre projects ki Node na badle.
+- SharePoint version ke mutabiq Node nvm se install hoti hai aur sirf is project ke `.nvmrc` mein pin hoti hai.
+- `yo` aur `@microsoft/generator-sharepoint` usi Node par install hote hain.
+- Current folder mein project ke naam ki directory ban ti hai.
+- Web part SharePoint ki **Config** list se welcome text parhta hai aur page par dikhata hai.
+- Project root par `SETUP.txt` mein Node version, packages, commands, localhost URL, aur serve command likhi hoti hai.
+
+Agar machine par Node pehle se nahi hai, pehle koi bhi current Node.js install karo, phir yeh command chalao. Tool us install ko nvm par shift kar dega.
+
+Direct Node hatane se pehle tool dobara confirm karta hai. Bina pooche aage badhana ho to `--yes` use karo.
+
+## Web planner
+
+`npm start` serves a page on port 8741. It shows the same version list, Node.js version, packages, and the command to run. It does not install Node or create a SharePoint project. The install still happens on your computer:
 
 ```bash
 node bin/spfx-setup.js
-node bin/spfx-setup.js --name hello-world
-node bin/spfx-setup.js --target server --spfx 1.4.1 --name intranet
-node bin/spfx-setup.js --list
-node bin/spfx-setup.js --json
 ```
 
-A project name starts with a letter and may contain letters, numbers, and hyphens.
-
-```text
-SPFx setup plan
-Target: SharePoint Online
-SPFx: 1.24.1 (recommended)
-Toolchain: Heft
-Node.js: 26.14.0
-Packages: yo@5.1.0, @microsoft/generator-sharepoint@1.24.1
-```
-
-With `--name hello-world`, the command also prints:
+## Run
 
 ```bash
-npm install --global yo@5.1.0 @microsoft/generator-sharepoint@1.24.1
-mkdir hello-world
-cd hello-world
-yo @microsoft/sharepoint
-npx heft trust-dev-cert
-npx heft start
+node bin/spfx-setup.js
 ```
 
-Heft is not installed globally. `npx` runs the Heft CLI from the project the generator creates.
+From another directory, after this repo is on the machine:
 
-`yo @microsoft/sharepoint` is still interactive. Answer its prompts for the component type, name, and framework. For SharePoint Server, choose the on-premises target so generator 1.10.0 scaffolds SPFx 1.4.1 or 1.1.0.
+```bash
+node /path/to/spfx-setup/bin/spfx-setup.js
+```
 
-## Releases in the catalog
+Non-interactive:
 
-| Where | SPFx | Toolchain | Node.js |
+```bash
+node bin/spfx-setup.js --target online --spfx 1.24.1 --name Portal --webpart HelloWorld
+```
+
+Print the plan without changing the machine:
+
+```bash
+node bin/spfx-setup.js --target onprem --spfx 1.4.1 --name Intranet --dry-run
+```
+
+## What the project contains
+
+The web part renders the **Welcome text** column from the first item in a list named **Config**. The same item stores the site URL, localhost URL, and serve command. Edit that list item in SharePoint to change the text. A rebuild is not required.
+
+On SPFx 1.4 and newer, the package feature creates the list when the app is added to a site. The web part also creates the list if it is missing and the current user can manage lists. SharePoint 2016 (SPFx 1.1) does not package feature assets, so the web part creates the list at runtime.
+
+`SETUP.txt` in the project root records the Node version, installed packages, commands, localhost URL, and the serve command.
+
+## Versions
+
+SharePoint Online choices include SPFx 1.24.1 (Heft, Node.js 26) through the older Gulp releases. On-premises choices are:
+
+| Server | SPFx packages | Generator | Node.js |
 | --- | --- | --- | --- |
-| SharePoint Online (recommended) | 1.24.1 | Heft | 26.14.0 |
-| SharePoint Online | 1.23.2 | Heft | 22.23.5 |
-| SharePoint Online | 1.22.2 | Heft | 22.23.5 |
-| SharePoint Online | 1.21.1 | Gulp | 22.23.5 |
-| SharePoint Online | 1.20.0 | Gulp | 18.20.8 |
-| SharePoint Online | 1.18.2 | Gulp | 18.20.8 |
-| SharePoint Server 2019 and Subscription Edition | 1.4.1 | Gulp | 8.17.0 |
-| SharePoint Server 2016 Feature Pack 2 | 1.1.0 | Gulp | 8.17.0 |
+| Subscription Edition, feature update 23H1 or later | 1.5.1 | 1.5.1 | 8.17.0 |
+| SharePoint Server 2019 | 1.4.1 | 1.10.0 with `--environment onprem19` | 8.17.0 |
+| SharePoint Server 2016 Feature Pack 2 | 1.1.0 | 1.10.0 with `--environment onprem` | 8.17.0 |
 
-SPFx 1.24.1 also supports Node.js 22.14.0+ and Node.js 24. Node.js 26.14.0 is the recommended LTS for a new project.
+Node.js patch numbers are the latest LTS of each supported major from nodejs.org. A direct install is replaced by the same version under nvm, and that version stays the nvm default. The SharePoint project gets its own version through `.nvmrc` and `nvm use`.
+
+On Windows, nvm-windows switches Node.js for the whole machine. After setup, the previous version is selected again. Use `nvm use` in this project, and `nvm use <previous>` when you go back to other work. The terminal may need to be run as Administrator so nvm-windows can create its Node.js symlink.
 
 ## Tests
 

@@ -1,52 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SPFx setup — pick a version</title>
-    <meta
-      name="description"
-      content="See the Node.js version, packages, serve command, and config list for a SharePoint Framework release. This page does not install anything."
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <main class="layout">
-      <section class="chooser">
-        <p class="eyebrow">SharePoint Framework</p>
-        <h1>Pick a version. See exactly what will be installed.</h1>
-        <p class="lede" lang="ur">
-          Yeh page aapke computer par Node ya SharePoint install nahi karta. Yeh
-          wahi plan dikhata hai jo spfx-setup command chalati hai: Node version,
-          packages, serve command, aur Config list.
-        </p>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPFx setup</title>
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header class="top">
+    <p class="mark">SharePoint Framework</p>
+    <h1>Pick a version. See exactly what will be installed.</h1>
+    <p class="lede">Yeh page aapke computer par Node ya SharePoint install nahi karta. Yeh wahi plan dikhata hai jo <code>spfx-setup</code> command chalati hai: Node version, packages, serve command, aur Config list.</p>
+  </header>
 
-        <p class="field-label" id="target-label">Where does SharePoint run?</p>
-        <div class="choices" role="group" aria-labelledby="target-label" id="targets"></div>
+  <main class="layout">
+    <section class="choices" aria-label="Project choices">
+      <fieldset>
+        <legend>Where does SharePoint run?</legend>
+        <div class="choice-row" id="targets"></div>
+      </fieldset>
 
-        <p class="field-label" id="version-label">Available versions</p>
-        <div class="versions" role="listbox" aria-labelledby="version-label" id="versions"></div>
-      </section>
+      <fieldset>
+        <legend>Available versions</legend>
+        <div class="versions" id="versions" role="list"></div>
+      </fieldset>
 
-      <aside class="plan" aria-live="polite">
-        <p class="eyebrow">Plan</p>
-        <h2 id="plan-title">SharePoint Online</h2>
-        <dl id="plan-rows"></dl>
-        <p class="note" id="plan-note" hidden></p>
-        <h3>Command on your computer</h3>
-        <label class="name-label" for="project-name">Project name</label>
-        <input
-          id="project-name"
-          name="project-name"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="hello-world"
-          aria-describedby="command-box"
-        />
-        <div class="command" id="command-box"></div>
-        <button type="button" id="copy" hidden>Copy command</button>
-      </aside>
-    </main>
-    <script src="app.js"></script>
-  </body>
+      <fieldset>
+        <legend>Project</legend>
+        <label for="project-name">Project name</label>
+        <input id="project-name" name="project" autocomplete="off" placeholder="Portal" spellcheck="false">
+        <p class="hint" id="project-error" role="status"></p>
+
+        <label for="webpart-name">First web part name</label>
+        <input id="webpart-name" name="webpart" autocomplete="off" placeholder="HelloWorld" spellcheck="false">
+        <p class="hint">Leave this empty and the web part is named HelloWorld.</p>
+        <p class="hint" id="webpart-error" role="status"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Node.js already on the computer</legend>
+        <div class="choice-row" id="node-kinds"></div>
+        <div id="current-node-wrap" hidden>
+          <label for="current-node">Current Node.js version</label>
+          <input id="current-node" name="current-node" autocomplete="off" placeholder="22.14.0" spellcheck="false">
+          <p class="hint" id="current-node-error" role="status"></p>
+        </div>
+      </fieldset>
+    </section>
+
+    <aside class="plan" aria-live="polite">
+      <p class="mark">Plan</p>
+      <h2 id="plan-title">SharePoint Online</h2>
+      <dl id="facts"></dl>
+      <h3>Command on your computer</h3>
+      <pre id="command"></pre>
+      <button type="button" id="copy">Copy command</button>
+      <p class="hint" id="copy-status" role="status"></p>
+      <h3>After the project exists</h3>
+      <dl id="after"></dl>
+      <p class="note" id="config-note"></p>
+    </aside>
+  </main>
+  <script src="/site.js"></script>
+</body>
 </html>

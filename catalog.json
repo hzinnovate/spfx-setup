@@ -1,237 +1,441 @@
-{
-  "targets": [
-    {
-      "id": "online",
-      "label": "SharePoint Online"
-    },
-    {
-      "id": "server",
-      "label": "SharePoint Server (on-premises)"
+[
+  {
+    "target": "online",
+    "spfx": "1.24.1",
+    "generator": "1.24.1",
+    "node": "26.14.0",
+    "toolchain": "heft",
+    "environment": "spo",
+    "domainIsolatedFlag": false,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.24.1    recommended    Heft    Node.js 26.14.0",
+    "recommended": true,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@5.1.0",
+      "@microsoft/generator-sharepoint@1.24.1"
+    ],
+    "serve": {
+      "start": "npm start",
+      "trust": "npm run trust-dev-cert",
+      "build": "npm run build",
+      "package": "npx heft build --production && npx heft package-solution --production",
+      "localhost": "https://localhost:4321"
     }
-  ],
-  "versions": [
-    {
-      "id": "1.24.1",
-      "target": "online",
-      "title": "SharePoint Online",
-      "recommended": true,
-      "spfx": "1.24.1",
-      "toolchain": "Heft",
-      "node": "26.14.0",
-      "nodeNote": "Node.js 22.14.0 or later in the 22.x line, and Node.js 24, also work. 26.14.0 is the recommended LTS.",
-      "react": "18.3.1",
-      "typescript": "2.9 – 5.8",
-      "generator": "@microsoft/generator-sharepoint@1.24.1",
-      "packages": [
-        { "name": "yo", "version": "5.1.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.24.1" }
-      ],
-      "serve": "npx heft start",
-      "trust": "npx heft trust-dev-cert",
-      "configs": [
-        "config/serve.json",
-        "config/package-solution.json",
-        "package.json",
-        ".yo-rc.json"
-      ],
-      "summary": "SPFx 1.24.1 · Heft · Node.js 26.14.0"
-    },
-    {
-      "id": "1.23.2",
-      "target": "online",
-      "title": "SharePoint Online",
-      "recommended": false,
-      "spfx": "1.23.2",
-      "toolchain": "Heft",
-      "node": "22.23.5",
-      "react": "17.0.1",
-      "typescript": "2.9 – 5.8",
-      "generator": "@microsoft/generator-sharepoint@1.23.2",
-      "packages": [
-        { "name": "yo", "version": "5.1.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.23.2" }
-      ],
-      "serve": "npx heft start",
-      "trust": "npx heft trust-dev-cert",
-      "configs": [
-        "config/serve.json",
-        "config/package-solution.json",
-        "package.json",
-        ".yo-rc.json"
-      ],
-      "summary": "SPFx 1.23.2 · Heft · Node.js 22.23.5"
-    },
-    {
-      "id": "1.22.2",
-      "target": "online",
-      "title": "SharePoint Online",
-      "recommended": false,
-      "spfx": "1.22.2",
-      "toolchain": "Heft",
-      "node": "22.23.5",
-      "react": "17.0.1",
-      "typescript": "2.9 – 5.8",
-      "generator": "@microsoft/generator-sharepoint@1.22.2",
-      "packages": [
-        { "name": "yo", "version": "5.1.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.22.2" }
-      ],
-      "serve": "npx heft start",
-      "trust": "npx heft trust-dev-cert",
-      "configs": [
-        "config/serve.json",
-        "config/package-solution.json",
-        "package.json",
-        ".yo-rc.json"
-      ],
-      "summary": "SPFx 1.22.2 · Heft · Node.js 22.23.5"
-    },
-    {
-      "id": "1.21.1",
-      "target": "online",
-      "title": "SharePoint Online",
-      "recommended": false,
-      "spfx": "1.21.1",
-      "toolchain": "Gulp",
-      "node": "22.23.5",
-      "react": "17.0.1",
-      "typescript": "5.3",
-      "generator": "@microsoft/generator-sharepoint@1.21.1",
-      "packages": [
-        { "name": "yo", "version": "5.1.0" },
-        { "name": "gulp-cli", "version": "2.3.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.21.1" }
-      ],
-      "serve": "gulp serve",
-      "trust": "gulp trust-dev-cert",
-      "configs": [
-        "config/serve.json",
-        "config/package-solution.json",
-        "config/config.json",
-        "gulpfile.js",
-        "package.json",
-        ".yo-rc.json"
-      ],
-      "summary": "SPFx 1.21.1 · Gulp · Node.js 22.23.5",
-      "note": "Last SharePoint Framework release on the gulp toolchain. SPFx 1.22 and later use Heft."
-    },
-    {
-      "id": "1.20.0",
-      "target": "online",
-      "title": "SharePoint Online",
-      "recommended": false,
-      "spfx": "1.20.0",
-      "toolchain": "Gulp",
-      "node": "18.20.8",
-      "react": "17.0.1",
-      "typescript": "4.5 or 4.7",
-      "generator": "@microsoft/generator-sharepoint@1.20.0",
-      "packages": [
-        { "name": "yo", "version": "4.3.1" },
-        { "name": "gulp-cli", "version": "2.3.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.20.0" }
-      ],
-      "serve": "gulp serve",
-      "trust": "gulp trust-dev-cert",
-      "configs": [
-        "config/serve.json",
-        "config/package-solution.json",
-        "config/config.json",
-        "gulpfile.js",
-        "package.json",
-        ".yo-rc.json"
-      ],
-      "summary": "SPFx 1.20.0 · Gulp · Node.js 18.20.8"
-    },
-    {
-      "id": "1.18.2",
-      "target": "online",
-      "title": "SharePoint Online",
-      "recommended": false,
-      "spfx": "1.18.2",
-      "toolchain": "Gulp",
-      "node": "18.20.8",
-      "nodeNote": "Node.js 16 is also supported for SPFx 1.18.2. 18.20.8 is the last 18.x release.",
-      "react": "17.0.1",
-      "typescript": "4.5 or 4.7",
-      "generator": "@microsoft/generator-sharepoint@1.18.2",
-      "packages": [
-        { "name": "yo", "version": "4.3.1" },
-        { "name": "gulp-cli", "version": "2.3.0" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.18.2" }
-      ],
-      "serve": "gulp serve",
-      "trust": "gulp trust-dev-cert",
-      "configs": [
-        "config/serve.json",
-        "config/package-solution.json",
-        "config/config.json",
-        "gulpfile.js",
-        "package.json",
-        ".yo-rc.json"
-      ],
-      "summary": "SPFx 1.18.2 · Gulp · Node.js 18.20.8"
-    },
-    {
-      "id": "1.4.1",
-      "target": "server",
-      "title": "SharePoint Server 2019 and Subscription Edition",
-      "recommended": true,
-      "spfx": "1.4.1",
-      "toolchain": "Gulp",
-      "node": "8.17.0",
-      "nodeNote": "Microsoft documents Node.js 8.17.0 for SPFx 1.4.1. The same docs describe workarounds for 12.18.1, 14.17.1, and 16.15.0.",
-      "react": "15",
-      "typescript": "2.4",
-      "generator": "@microsoft/generator-sharepoint@1.10.0",
-      "packages": [
-        { "name": "gulp-cli", "version": "2.3.0" },
-        { "name": "yo", "version": "2.0.6" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.10.0" }
-      ],
-      "serve": "gulp serve",
-      "trust": "gulp trust-dev-cert",
-      "configs": [
-        "config/serve.json",
-        "config/package-solution.json",
-        "config/config.json",
-        "gulpfile.js",
-        "package.json",
-        ".yo-rc.json"
-      ],
-      "summary": "SPFx 1.4.1 · Gulp · Node.js 8.17.0",
-      "note": "In the generator, choose the SharePoint on-premises environment. Generator 1.10.0 then scaffolds SPFx 1.4.1. Generators from 1.13 onward only scaffold SharePoint Online."
-    },
-    {
-      "id": "1.1.0",
-      "target": "server",
-      "title": "SharePoint Server 2016 Feature Pack 2",
-      "recommended": false,
-      "spfx": "1.1.0",
-      "toolchain": "Gulp",
-      "node": "8.17.0",
-      "nodeNote": "On Node.js 8, set NODE_NO_HTTP2=1 before gulp serve. Windows cmd: set NODE_NO_HTTP2=1",
-      "react": "15",
-      "typescript": "2.4",
-      "generator": "@microsoft/generator-sharepoint@1.10.0",
-      "packages": [
-        { "name": "gulp-cli", "version": "2.3.0" },
-        { "name": "yo", "version": "2.0.6" },
-        { "name": "@microsoft/generator-sharepoint", "version": "1.10.0" }
-      ],
-      "serve": "gulp serve",
-      "trust": "gulp trust-dev-cert",
-      "env": ["export NODE_NO_HTTP2=1"],
-      "configs": [
-        "config/serve.json",
-        "config/package-solution.json",
-        "config/config.json",
-        "gulpfile.js",
-        "package.json",
-        ".yo-rc.json"
-      ],
-      "summary": "SPFx 1.1.0 · Gulp · Node.js 8.17.0",
-      "note": "SharePoint Server 2016 with Feature Pack 2 supports SPFx 1.1.0 web parts on classic pages. In the generator, choose the on-premises 1.1.0 target."
+  },
+  {
+    "target": "online",
+    "spfx": "1.23.2",
+    "generator": "1.23.2",
+    "node": "22.23.5",
+    "toolchain": "heft",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.23.2    Heft    Node.js 22.23.5",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@5.1.0",
+      "@microsoft/generator-sharepoint@1.23.2"
+    ],
+    "serve": {
+      "start": "npm start",
+      "trust": "npm run trust-dev-cert",
+      "build": "npm run build",
+      "package": "npx heft build --production && npx heft package-solution --production",
+      "localhost": "https://localhost:4321"
     }
-  ]
-}
+  },
+  {
+    "target": "online",
+    "spfx": "1.22.2",
+    "generator": "1.22.2",
+    "node": "22.23.5",
+    "toolchain": "heft",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.22.2    Heft    Node.js 22.23.5",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@5.1.0",
+      "@microsoft/generator-sharepoint@1.22.2"
+    ],
+    "serve": {
+      "start": "npm start",
+      "trust": "npm run trust-dev-cert",
+      "build": "npm run build",
+      "package": "npx heft build --production && npx heft package-solution --production",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.21.1",
+    "generator": "1.21.1",
+    "node": "22.23.5",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.21.1    last Gulp release    Gulp    Node.js 22.23.5",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@5.1.0",
+      "@microsoft/generator-sharepoint@1.21.1",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.20.0",
+    "generator": "1.20.0",
+    "node": "18.20.8",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.20.0    Gulp    Node.js 18.20.8",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@5.1.0",
+      "@microsoft/generator-sharepoint@1.20.0",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.19.0",
+    "generator": "1.19.0",
+    "node": "18.20.8",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.19.0    Gulp    Node.js 18.20.8",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@5.1.0",
+      "@microsoft/generator-sharepoint@1.19.0",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.18.2",
+    "generator": "1.18.2",
+    "node": "18.20.8",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.18.2    Gulp    Node.js 18.20.8",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@5.1.0",
+      "@microsoft/generator-sharepoint@1.18.2",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.17.4",
+    "generator": "1.17.4",
+    "node": "16.20.2",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.17.4    Gulp    Node.js 16.20.2",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@4.3.1",
+      "@microsoft/generator-sharepoint@1.17.4",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.16.1",
+    "generator": "1.16.1",
+    "node": "16.20.2",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.16.1    Gulp    Node.js 16.20.2",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@4.3.1",
+      "@microsoft/generator-sharepoint@1.16.1",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.15.2",
+    "generator": "1.15.2",
+    "node": "16.20.2",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.15.2    Gulp    Node.js 16.20.2",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@4.3.1",
+      "@microsoft/generator-sharepoint@1.15.2",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.14.0",
+    "generator": "1.14.0",
+    "node": "14.21.3",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.14.0    Gulp    Node.js 14.21.3",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@4.3.1",
+      "@microsoft/generator-sharepoint@1.14.0",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.12.1",
+    "generator": "1.12.1",
+    "node": "14.21.3",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.12.1    Gulp    Node.js 14.21.3",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@4.3.1",
+      "@microsoft/generator-sharepoint@1.12.1",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.11.0",
+    "generator": "1.11.0",
+    "node": "10.24.1",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.11.0    Gulp    Node.js 10.24.1",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@3.1.1",
+      "@microsoft/generator-sharepoint@1.11.0",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "online",
+    "spfx": "1.10.0",
+    "generator": "1.10.0",
+    "node": "10.24.1",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Online",
+    "label": "SPFx 1.10.0    Gulp    Node.js 10.24.1",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@3.1.1",
+      "@microsoft/generator-sharepoint@1.10.0",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "onprem",
+    "spfx": "1.5.1",
+    "generator": "1.5.1",
+    "node": "8.17.0",
+    "toolchain": "gulp",
+    "environment": "spo",
+    "domainIsolatedFlag": false,
+    "product": "SharePoint Server Subscription Edition (23H1 or later)",
+    "label": "SharePoint Server Subscription Edition (23H1+)    SPFx 1.5.1    Node.js 8.17.0",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@3.1.1",
+      "@microsoft/generator-sharepoint@1.5.1",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "onprem",
+    "spfx": "1.4.1",
+    "generator": "1.10.0",
+    "node": "8.17.0",
+    "toolchain": "gulp",
+    "environment": "onprem19",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Server 2019",
+    "label": "SharePoint Server 2019    SPFx 1.4.1    Node.js 8.17.0",
+    "recommended": false,
+    "http2Workaround": false,
+    "provisionList": true,
+    "packages": [
+      "yo@3.1.1",
+      "@microsoft/generator-sharepoint@1.10.0",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "gulp serve",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  },
+  {
+    "target": "onprem",
+    "spfx": "1.1.0",
+    "generator": "1.10.0",
+    "node": "8.17.0",
+    "toolchain": "gulp",
+    "environment": "onprem",
+    "domainIsolatedFlag": true,
+    "product": "SharePoint Server 2016 Feature Pack 2",
+    "label": "SharePoint Server 2016 Feature Pack 2    SPFx 1.1.0    Node.js 8.17.0",
+    "recommended": false,
+    "http2Workaround": true,
+    "provisionList": false,
+    "packages": [
+      "yo@3.1.1",
+      "@microsoft/generator-sharepoint@1.10.0",
+      "gulp-cli@2.3.0"
+    ],
+    "serve": {
+      "start": "npm start",
+      "trust": "gulp trust-dev-cert",
+      "build": "gulp bundle --ship",
+      "package": "gulp bundle --ship && gulp package-solution --ship",
+      "localhost": "https://localhost:4321"
+    }
+  }
+]

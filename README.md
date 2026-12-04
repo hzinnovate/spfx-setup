@@ -12,13 +12,6 @@ Open a terminal in the folder where the project should be created. A global inst
 npx spfx-setup
 ```
 
-From this repository:
-
-```bash
-npm test
-node bin/spfx-setup.js
-```
-
 The tool asks:
 
 1. SharePoint Online or on-premises?
@@ -39,36 +32,16 @@ If Node.js is not installed yet, install any current Node.js release first, then
 
 The tool asks again before it removes a direct Node.js install. Pass `--yes` to continue without that prompt.
 
-## Web planner
-
-`npm start` serves a page on port 8741. It shows the same version list, Node.js version, packages, and the command to run. It does not install Node or create a SharePoint project. The install still happens on your computer:
+Create a project without the questions:
 
 ```bash
-node bin/spfx-setup.js
-```
-
-## Run
-
-```bash
-node bin/spfx-setup.js
-```
-
-From another directory, after this repo is on the machine:
-
-```bash
-node /path/to/spfx-setup/bin/spfx-setup.js
-```
-
-Non-interactive:
-
-```bash
-node bin/spfx-setup.js --target online --spfx 1.24.1 --name Portal --webpart HelloWorld
+npx spfx-setup --target online --spfx 1.24.1 --name Portal --webpart HelloWorld
 ```
 
 Print the plan without changing the machine:
 
 ```bash
-node bin/spfx-setup.js --target onprem --spfx 1.4.1 --name Intranet --dry-run
+npx spfx-setup --target onprem --spfx 1.4.1 --name Intranet --dry-run
 ```
 
 ## What the project contains
@@ -92,12 +65,6 @@ SharePoint Online choices include SPFx 1.24.1 (Heft, Node.js 26) through the old
 Node.js patch numbers are the latest LTS of each supported major from nodejs.org. A direct install is replaced by the same version under nvm, and that version stays the nvm default. The SharePoint project gets its own version through `.nvmrc` and `nvm use`.
 
 On Windows, nvm-windows switches Node.js for the whole machine. After setup, the previous version is selected again. Use `nvm use` in this project, and `nvm use <previous>` when you go back to other work. The terminal may need to be run as Administrator so nvm-windows can create its Node.js symlink.
-
-## Tests
-
-```bash
-npm test
-```
 
 ## License
 

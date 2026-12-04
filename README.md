@@ -9,8 +9,10 @@ SharePoint, SharePoint Framework, and SPFx are trademarks of Microsoft. This pac
 Open a terminal in the folder where the project should be created. A global install is not required:
 
 ```bash
-npx spfx-setup
+npx --yes spfx-setup
 ```
+
+`npm install spfx-setup` does not add this package to a project. The command above is how it runs.
 
 The tool asks:
 
@@ -35,13 +37,13 @@ The tool asks again before it removes a direct Node.js install. Pass `--yes` to 
 Create a project without the questions:
 
 ```bash
-npx spfx-setup --target online --spfx 1.24.1 --name Portal --webpart HelloWorld
+npx --yes spfx-setup --target online --spfx 1.24.1 --name Portal --webpart HelloWorld
 ```
 
 Print the plan without changing the machine:
 
 ```bash
-npx spfx-setup --target onprem --spfx 1.4.1 --name Intranet --dry-run
+npx --yes spfx-setup --target onprem --spfx 1.4.1 --name Intranet --dry-run
 ```
 
 ## What the project contains

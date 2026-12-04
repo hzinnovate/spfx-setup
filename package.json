@@ -1,13 +1,14 @@
 {
   "name": "spfx-setup",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Scaffold a SharePoint Framework project for the SharePoint version you pick, with the matching Node.js version under nvm.",
   "bin": {
     "spfx-setup": "bin/spfx-setup.js"
   },
   "scripts": {
     "start": "node bin/serve-site.js",
-    "test": "node --test test/planner.test.js test/project.test.js test/site.test.js"
+    "preinstall": "node bin/install-guard.js",
+    "test": "node --test test/planner.test.js test/project.test.js test/site.test.js test/install-guard.test.js"
   },
   "engines": {
     "node": ">=8"

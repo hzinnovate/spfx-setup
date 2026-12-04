@@ -4,40 +4,40 @@ One command creates a SharePoint Framework project for the SharePoint version yo
 
 SharePoint, SharePoint Framework, and SPFx are trademarks of Microsoft. This package is not affiliated with or endorsed by Microsoft.
 
-## Kaise chalana hai
+## How to run it
 
-Jis folder mein project banana hai, terminal wahan khol kar yeh command chalao. Global install ki zaroorat nahi:
+Open a terminal in the folder where the project should be created. A global install is not required:
 
 ```bash
 npx spfx-setup
 ```
 
-Is repo ke andar se:
+From this repository:
 
 ```bash
 npm test
 node bin/spfx-setup.js
 ```
 
-Tool yeh poochega:
+The tool asks:
 
-1. SharePoint Online ya on-premises?
-2. Us target ki available version list
+1. SharePoint Online or on-premises?
+2. A version from that target's list
 3. Project name?
-4. First web part name? Enter dabane se naam `HelloWorld` rehta hai
+4. First web part name? Press Enter to keep `HelloWorld`
 
-Phir yeh hota hai:
+Then it:
 
-- Agar Node seedha (direct) laga hai, nvm install hota hai, wahi purani Node version nvm se dobara lagti hai, aur default wahi rehti hai. Direct install uske baad hat jati hai, taake doosre projects ki Node na badle.
-- SharePoint version ke mutabiq Node nvm se install hoti hai aur sirf is project ke `.nvmrc` mein pin hoti hai.
-- `yo` aur `@microsoft/generator-sharepoint` usi Node par install hote hain.
-- Current folder mein project ke naam ki directory ban ti hai.
-- Web part SharePoint ki **Config** list se welcome text parhta hai aur page par dikhata hai.
-- Project root par `SETUP.txt` mein Node version, packages, commands, localhost URL, aur serve command likhi hoti hai.
+- If Node.js is installed directly, installs nvm, reinstalls that same version with nvm, and keeps it as the default. The direct install is removed afterward, so other projects keep the same Node.js version.
+- Installs the Node.js version for the chosen SharePoint release with nvm and pins it only in this project's `.nvmrc`.
+- Installs `yo` and `@microsoft/generator-sharepoint` on that Node.js version.
+- Creates a directory named after the project in the current folder.
+- Makes the web part read the welcome text from a SharePoint **Config** list and show it on the page.
+- Writes `SETUP.txt` in the project root with the Node.js version, packages, commands, localhost URL, and serve command.
 
-Agar machine par Node pehle se nahi hai, pehle koi bhi current Node.js install karo, phir yeh command chalao. Tool us install ko nvm par shift kar dega.
+If Node.js is not installed yet, install any current Node.js release first, then run this command. The tool moves that install onto nvm.
 
-Direct Node hatane se pehle tool dobara confirm karta hai. Bina pooche aage badhana ho to `--yes` use karo.
+The tool asks again before it removes a direct Node.js install. Pass `--yes` to continue without that prompt.
 
 ## Web planner
 

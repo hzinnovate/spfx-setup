@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SPFx setup — pick a version</title>
+    <meta
+      name="description"
+      content="See the Node.js version, packages, serve command, and config list for a SharePoint Framework release. This page does not install anything."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="chooser">
+        <p class="eyebrow">SharePoint Framework</p>
+        <h1>Pick a version. See exactly what will be installed.</h1>
+        <p class="lede">
+          This page does not install Node.js or SharePoint on your computer. It
+          shows the same plan the <code>spfx-setup</code> command prints: Node.js
+          version, packages, serve command, and config list.
+        </p>
+        <p class="lede" lang="ur">
+          Yeh page aapke computer par Node ya SharePoint install nahi karta. Yeh
+          wahi plan dikhata hai jo spfx-setup command chalati hai: Node version,
+          packages, serve command, aur Config list.
+        </p>
+
+        <p class="field-label" id="target-label">Where does SharePoint run?</p>
+        <div class="choices" role="group" aria-labelledby="target-label" id="targets"></div>
+
+        <p class="field-label" id="version-label">Available versions</p>
+        <div class="versions" role="listbox" aria-labelledby="version-label" id="versions"></div>
+      </section>
+
+      <aside class="plan" aria-live="polite">
+        <p class="eyebrow">Plan</p>
+        <h2 id="plan-title">SharePoint Online</h2>
+        <dl id="plan-rows"></dl>
+        <p class="note" id="plan-note" hidden></p>
+        <h3>Command on your computer</h3>
+        <label class="name-label" for="project-name">Project name</label>
+        <input
+          id="project-name"
+          name="project-name"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="hello-world"
+          aria-describedby="command-box"
+        />
+        <div class="command" id="command-box"></div>
+        <button type="button" id="copy" hidden>Copy command</button>
+      </aside>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

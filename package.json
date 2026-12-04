@@ -13,6 +13,9 @@
     "node": ">=8"
   },
   "license": "SEE LICENSE IN LICENSE",
+  "publishConfig": {
+    "access": "public"
+  },
   "author": "Syed Hasnain Zaidi <hasnain.zaidi95@gmail.com>",
   "repository": {
     "type": "git",

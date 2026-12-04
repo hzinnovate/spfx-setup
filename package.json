@@ -1,0 +1,24 @@
+{
+  "name": "spfx-setup",
+  "version": "1.0.0",
+  "description": "Print the Node.js version, packages, serve command, and config list for a SharePoint Framework release.",
+  "bin": {
+    "spfx-setup": "./bin/spfx-setup.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "catalog.json",
+    "index.html",
+    "app.js",
+    "styles.css"
+  ],
+  "scripts": {
+    "start": "node bin/spfx-setup.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

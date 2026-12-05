@@ -162,3 +162,18 @@ test('dry run prints the plan and does not create the project', async function (
   assert.equal(code, 0);
   assert.equal(fs.existsSync(path.join(root, 'SamplePortal')), false);
 });
+
+test('an existing project folder is rejected before setup starts', async function () {
+  var root = fs.mkdtempSync(path.join(os.tmpdir(), 'spfx-setup-'));
+  fs.mkdirSync(path.join(root, 'Dummy'));
+  await assert.rejects(function () {
+    return cli.main([
+      '--target', 'onprem',
+      '--spfx', '1.1.0',
+      '--name', 'Dummy',
+      '--webpart', 'HelloWorld',
+      '--cwd', root,
+      '--dry-run'
+    ]);
+  }, /already exists/);
+});

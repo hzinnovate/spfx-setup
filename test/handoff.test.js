@@ -45,10 +45,8 @@ test('windows handoff resumes with the answers and nvm node', function () {
   assert.match(script, /"%NVM_EXE%" install 8\.17\.0/);
   assert.match(script, /"%NVM_EXE%" use 26\.10\.0/);
   assert.match(script, /LOCALAPPDATA%\\nvm\\nvm\.exe/);
-  assert.match(script, /Clearing nvm npm temp files and retrying Node\.js 8\.17\.0/);
-  assert.match(script, /nvm-npm-\*/);
-  assert.match(script, /:install_8_17_0/);
-  assert.match(script, /TRY_8_17_0% GEQ 3/);
+  assert.match(script, /Installing the official Windows build/);
+  assert.match(script, /-Version 8\.17\.0/);
   var relaunch = script.slice(script.indexOf('Continuing setup with nvm Node.js.'));
   assert.equal(relaunch.indexOf('Program Files\\nodejs'), -1);
 });
@@ -69,6 +67,6 @@ test('chocolatey node is uninstalled without winget', function () {
   });
   assert.match(script, /choco uninstall nodejs -y/);
   assert.equal(script.indexOf('winget uninstall'), -1);
-  assert.match(script, /:install_22_23_5/);
-  assert.match(script, /Clearing nvm npm temp files and retrying Node\.js 22\.23\.5/);
+  assert.match(script, /Installing the official Windows build/);
+  assert.match(script, /-Version 22\.23\.5/);
 });

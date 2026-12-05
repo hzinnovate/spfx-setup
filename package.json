@@ -1,6 +1,6 @@
 {
   "name": "spfx-setup",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "description": "Scaffold a SharePoint Framework project for the SharePoint version you pick, with the matching Node.js version under nvm.",
   "keywords": [
     "sharepoint",
@@ -19,7 +19,7 @@
   },
   "scripts": {
     "start": "node bin/serve-site.js",
-    "test": "node --test test/planner.test.js test/project.test.js test/site.test.js"
+    "test": "node --test test/planner.test.js test/handoff.test.js test/project.test.js test/site.test.js"
   },
   "engines": {
     "node": ">=8"

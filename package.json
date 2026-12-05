@@ -1,6 +1,6 @@
 {
   "name": "spfx-setup",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "Scaffold a SharePoint Framework project for the SharePoint version you pick, with the matching Node.js version under nvm.",
   "keywords": [
     "sharepoint",

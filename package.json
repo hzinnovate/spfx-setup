@@ -1,6 +1,6 @@
 {
   "name": "spfx-setup",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Scaffold a SharePoint Framework project for the SharePoint version you pick, with the matching Node.js version under nvm.",
   "keywords": [
     "sharepoint",
@@ -33,7 +33,7 @@
     "type": "git",
     "url": "git+https://github.com/hzinnovate/spfx-setup.git"
   },
-  "homepage": "https://sparkhz.com",
+  "homepage": "https://sparkhz.com/packages/spfx-setup",
   "bugs": {
     "url": "https://github.com/hzinnovate/spfx-setup/issues"
   },
